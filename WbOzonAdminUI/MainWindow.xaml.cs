@@ -81,7 +81,7 @@ public partial class MainWindow : Window
                     {
                         db.Database.Migrate();
                     }
-                    catch
+                    catch(Exception e)
                     {
                         // if migrations not available, ensure created
                         db.Database.EnsureCreated();
