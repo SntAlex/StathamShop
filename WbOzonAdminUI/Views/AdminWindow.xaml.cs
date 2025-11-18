@@ -1,8 +1,10 @@
-﻿using System.Windows;
+﻿using System.IO;
+using System.Windows;
 using InnerData;
 using InnerData.Entity;
 using MarketplaceData;
 using Microsoft.EntityFrameworkCore;
+using OfficeOpenXml;
 using WbOzonAdminUI.Helpers;
 
 namespace WbOzonAdminUI.Views;
@@ -10,16 +12,24 @@ namespace WbOzonAdminUI.Views;
 public partial class AdminWindow : Window
 {
   private readonly string _connectionString;
+  private readonly string? _excelPath;
 
         // local caches to allow collecting changes and then saving
         private List<Category> _categories = new();
         private List<Station> _stations = new();
         private AppConfig _config = new();
 
-        public AdminWindow(string connectionString)
+        public AdminWindow(string connectionString, string excelPath)
         {
             InitializeComponent();
+            FromDatePicker.SelectedDate = DateTime.Today;
+            FromTimeBox.Text = "00:00";
+
+            ToDatePicker.SelectedDate = DateTime.Today;
+            ToTimeBox.Text = "23:59";
+            
             _connectionString = connectionString;
+            _excelPath = excelPath;
             LoadFromDb();
         }
 
@@ -189,6 +199,92 @@ public partial class AdminWindow : Window
             StationsList.ItemsSource = _stations;
         }
 
+        private void GenerateExcel(string filePath, List<Shift> shifts)
+        {
+            ExcelPackage.License.SetNonCommercialPersonal("Alex Golikov");
+
+            using var package = new ExcelPackage();
+
+            foreach (var shift in shifts)
+            {
+                var ws = package.Workbook.Worksheets.Add(
+                    string.IsNullOrWhiteSpace(shift.Name) ? $"Shift_{shift.Id}" : shift.Name);
+
+                ws.Cells["A1"].Value = "ID";
+                ws.Cells["B1"].Value = shift.Id;
+
+                ws.Cells["A2"].Value = "Название";
+                ws.Cells["B2"].Value = shift.Name;
+
+                ws.Cells["A3"].Value = "Начало";
+                ws.Cells["B3"].Value = shift.StartTime.ToString("yyyy-MM-dd HH:mm:ss");
+
+                ws.Cells["A4"].Value = "Окончание";
+                ws.Cells["B4"].Value = shift.EndTime?.ToString("yyyy-MM-dd HH:mm:ss") ?? "Открыта";
+
+                ws.Cells["A1:B4"].AutoFitColumns();
+            }
+
+            package.SaveAs(new FileInfo(filePath));
+        }
+        
+        private async void GenerateExcelShifts_Click(object sender, RoutedEventArgs e)
+        {
+            try
+            {
+                if (_excelPath == null)
+                {
+                    MessageBox.Show("Путь к Excel не указан.");
+                    return;
+                }
+
+                if (FromDatePicker.SelectedDate == null || ToDatePicker.SelectedDate == null)
+                {
+                    MessageBox.Show("Выберите диапазон дат.");
+                    return;
+                }
+
+                if (!TimeSpan.TryParse(FromTimeBox.Text, out var fromTime) ||
+                    !TimeSpan.TryParse(ToTimeBox.Text, out var toTime))
+                {
+                    MessageBox.Show("Неверный формат времени. Используйте HH:mm.");
+                    return;
+                }
+
+                var from = FromDatePicker.SelectedDate.Value.Date + fromTime;
+                var to = ToDatePicker.SelectedDate.Value.Date + toTime;
+
+                var optionsBuilder = new DbContextOptionsBuilder<AdminDbContext>();
+                optionsBuilder.UseSqlite(_connectionString);
+                await using var db = new AdminDbContext(optionsBuilder.Options);
+
+                var shifts = await db.Shifts
+                    .Where(s => s.StartTime >= from && s.StartTime <= to)
+                    .OrderBy(s => s.StartTime)
+                    .ToListAsync();
+
+                if (shifts.Count == 0)
+                {
+                    MessageBox.Show("Нет смен за выбранный период.");
+                    return;
+                }
+
+                string outputFolder = _excelPath; // читаем из appsettings.json
+
+                string fileName = DateTime.Now.ToString("yyyy-MM-dd_HH-mm-ss") + ".xlsx";
+                string fullPath = Path.Combine(outputFolder, fileName);
+
+                // ❗ Формирование файла — в фоновом потоке
+                await Task.Run(() => GenerateExcel(fullPath, shifts));
+
+                MessageBox.Show($"Excel сформирован:\n{fullPath}");
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show("Ошибка: " + ex.Message);
+            }
+        }
+        
         // Save all changes to DB
         private void SaveAll_Click(object sender, RoutedEventArgs e)
         {
@@ -321,5 +417,6 @@ public partial class AdminWindow : Window
             MessageBox.Show("Изменения сохранены.");
             // reload local caches
             LoadFromDb();
+            RefreshLists();
         }
 }

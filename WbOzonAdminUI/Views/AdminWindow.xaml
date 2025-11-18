@@ -13,28 +13,61 @@
         </Grid.ColumnDefinitions>
 
         <!-- Left: Tokens + password change -->
-        <StackPanel Grid.Column="0" Margin="0,0,10,0">
-            <TextBlock Text="Токены" FontWeight="Bold" />
-            <StackPanel Orientation="Horizontal" Margin="0,5">
-                <TextBox x:Name="WbTokenBox" Width="300" />
-                <Button Content="Проверить WB" Margin="5,0" Click="CheckWb_Click" />
-            </StackPanel>
-            <StackPanel Orientation="Horizontal" Margin="0,5">
-                <TextBox x:Name="OzonTokenBox" Width="300" />
-                <Button Content="Проверить Ozon" Margin="5,0" Click="CheckOzon_Click" />
-            </StackPanel>
-            <Button Width="150" Content="Изменить токены" Margin="0,10" Click="SaveTokens_Click" />
+     <StackPanel Grid.Column="0" Margin="0,0,10,0">
 
-            <Separator Margin="0,20"/>
+    <!-- TOKENS -->
+    <TextBlock Text="Токены" FontWeight="Bold" />
+    
+    <StackPanel Orientation="Horizontal" Margin="0,5">
+        <TextBox x:Name="WbTokenBox" Width="300" />
+        <Button Content="Проверить WB" Margin="5,0" Click="CheckWb_Click" />
+    </StackPanel>
 
-            <TextBlock Text="Сменить пароль администратора" FontWeight="Bold" />
-            <TextBlock Text="Пароль" TextAlignment="Center" />
-            <PasswordBox x:Name="NewPwdBox" Width="250" Margin="0,5"/>
-            <TextBlock Text="Повторить пароль" TextAlignment="Center" />
-            <PasswordBox x:Name="NewPwdConfirmBox" Width="250" Margin="0,5"/>
-            <Button Width="150" Content="Изменить пароль" Click="ChangePassword_Click" />
+    <StackPanel Orientation="Horizontal" Margin="0,5">
+        <TextBox x:Name="OzonTokenBox" Width="300" />
+        <Button Content="Проверить Ozon" Margin="5,0" Click="CheckOzon_Click" />
+    </StackPanel>
+
+    <Button Width="150" Content="Изменить токены" Margin="0,10" Click="SaveTokens_Click" />
+
+    <Separator Margin="0,20"/>
+
+    <!-- CHANGE ADMIN PASSWORD -->
+    <TextBlock Text="Сменить пароль администратора" FontWeight="Bold" />
+    <TextBlock Text="Пароль" TextAlignment="Center" />
+    <PasswordBox x:Name="NewPwdBox" Width="250" Margin="0,5"/>
+    <TextBlock Text="Повторить пароль" TextAlignment="Center" />
+    <PasswordBox x:Name="NewPwdConfirmBox" Width="250" Margin="0,5"/>
+    <Button Width="150" Content="Изменить пароль" Click="ChangePassword_Click" />
+
+    <Separator Margin="0,25"/>
+
+    <!-- EXCEL EXPORT SECTION -->
+    <TextBlock Text="Экспорт смен в Excel" FontWeight="Bold" />
+
+    <StackPanel Orientation="Horizontal" Margin="0,10">
+        <!-- FROM -->
+        <StackPanel Margin="0,0,20,0">
+            <TextBlock Text="От даты" />
+            <DatePicker x:Name="FromDatePicker" Width="150"/>
+            <TextBox x:Name="FromTimeBox" Width="80" Margin="0,5,0,0" Text="00:00"/>
         </StackPanel>
 
+        <!-- TO -->
+        <StackPanel Margin="0,0,20,0">
+            <TextBlock Text="До даты" />
+            <DatePicker x:Name="ToDatePicker" Width="150"/>
+            <TextBox x:Name="ToTimeBox" Width="80" Margin="0,5,0,0" Text="23:59"/>
+        </StackPanel>
+    </StackPanel>
+
+    <Button Width="230"
+            Content="Сформировать Excel по сменам"
+            Click="GenerateExcelShifts_Click"
+            Margin="0,5" />
+
+</StackPanel>
+        
         <!-- Right: Categories and Stations -->
         <StackPanel Grid.Column="1">
             <TextBlock Text="Категории товаров" FontWeight="Bold" />

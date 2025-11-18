@@ -4,6 +4,7 @@ using System.Windows;
 using InnerData;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Configuration;
+using WbOzonAdminUI.Models;
 
 namespace WbOzonAdminUI;
 
@@ -13,6 +14,8 @@ namespace WbOzonAdminUI;
 public partial class MainWindow : Window
 {
     private readonly string _connectionString;
+    
+    private readonly AppSettings?  _appSettings;
         public MainWindow()
         {
             InitializeComponent();
@@ -22,7 +25,11 @@ public partial class MainWindow : Window
                 .Build();
 
             _connectionString = config.GetConnectionString("Default") ?? "Data Source=adminpanel.db";
-
+            _appSettings = config.GetSection("AppSettings").Get<AppSettings>()!;
+            
+            if(_appSettings == null)
+                throw new Exception("AppSettings not found in appsettings.json");
+            
             EnsureDatabase();
             
             var optionsBuilder = new DbContextOptionsBuilder<AdminDbContext>();
@@ -56,7 +63,7 @@ public partial class MainWindow : Window
 
         private void OpenAdminWindow()
         {
-            var admin = new Views.AdminWindow(_connectionString);
+            var admin = new Views.AdminWindow(_connectionString, _appSettings.ExcelOutputFolder);
             admin.Show();
             this.Close();
         }

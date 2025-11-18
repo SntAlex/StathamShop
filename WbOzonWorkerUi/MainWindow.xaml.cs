@@ -165,10 +165,10 @@ public partial class MainWindow : Window
         using var db = new AdminDbContext(optionsBuilder.Options);
 
         var config = db.AppConfigs.FirstOrDefault();
-        
-        if(config == null)
+
+        if (config == null)
             throw new Exception("Не найдена конфигурация приложения");
-        
+
         var pwdWindow = new PasswordPromptWindow(config.PasswordHash, config.PasswordSalt);
         if (pwdWindow.ShowDialog() == true && pwdWindow.IsAuthenticated)
         {
@@ -206,13 +206,20 @@ public partial class MainWindow : Window
 
     private void OpenShiftButton_Click(object sender, RoutedEventArgs e)
     {
+        if (_attachedStation == null)
+        {
+            MessageBox.Show("Не выбрана станция для смены.", "Ошибка", MessageBoxButton.OK, MessageBoxImage.Error);
+            return;
+        }
+
         var res = MessageBox.Show("Открыть смену?", "Подтверждение", MessageBoxButton.YesNo);
         if (res == MessageBoxResult.Yes)
         {
             var optionsBuilder = new DbContextOptionsBuilder<AdminDbContext>();
             optionsBuilder.UseSqlite(_connectionString);
             using var db = new AdminDbContext(optionsBuilder.Options);
-            var shift = new Shift { StartTime = DateTime.Now };
+            var shift = new Shift
+                { Name = $"Смена: {_attachedStation?.Name} {DateTime.Now}", StartTime = DateTime.Now };
             db.Shifts.Add(shift);
             db.SaveChanges();
             CheckCurrentShift();
