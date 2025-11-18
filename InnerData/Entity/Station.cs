@@ -1,6 +1,6 @@
 ﻿using System.ComponentModel.DataAnnotations;
 
-namespace WbOzonAdminUI.Entity;
+namespace InnerData.Entity;
 
 public class Station
 {
@@ -15,4 +15,5 @@ public class Station
 
     // many-to-many with Category through StationCategory
     public List<StationCategory> StationCategories { get; set; } = new();
+    public MachineStationMapping? MachineStationMapping { get; set; } 
 }

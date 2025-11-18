@@ -1,5 +1,6 @@
 ﻿using System.Windows;
 using System.Windows.Controls;
+using InnerData;
 using Microsoft.EntityFrameworkCore;
 using WbOzonAdminUI.Helpers;
 

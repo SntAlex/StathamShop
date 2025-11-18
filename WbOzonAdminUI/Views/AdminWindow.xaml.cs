@@ -1,7 +1,8 @@
 ﻿using System.Windows;
+using InnerData;
+using InnerData.Entity;
 using MarketplaceData;
 using Microsoft.EntityFrameworkCore;
-using WbOzonAdminUI.Entity;
 using WbOzonAdminUI.Helpers;
 
 namespace WbOzonAdminUI.Views;

@@ -1,6 +1,6 @@
 ﻿using System.ComponentModel.DataAnnotations;
 
-namespace WbOzonAdminUI.Entity;
+namespace InnerData.Entity;
 
 public class Category
 {

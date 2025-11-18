@@ -4,6 +4,8 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "WbOzonAdminUI", "WbOzonAdmi
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "MarketplaceData", "MarketplaceData\MarketplaceData.csproj", "{B3F61C6A-217D-4A2F-9566-982C2E0634AA}"
 EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "InnerData", "InnerData\InnerData.csproj", "{DD64B0E0-778A-4EC2-9A52-125B35A2DD7C}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -18,5 +20,9 @@ Global
 		{B3F61C6A-217D-4A2F-9566-982C2E0634AA}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{B3F61C6A-217D-4A2F-9566-982C2E0634AA}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{B3F61C6A-217D-4A2F-9566-982C2E0634AA}.Release|Any CPU.Build.0 = Release|Any CPU
+		{DD64B0E0-778A-4EC2-9A52-125B35A2DD7C}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{DD64B0E0-778A-4EC2-9A52-125B35A2DD7C}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{DD64B0E0-778A-4EC2-9A52-125B35A2DD7C}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{DD64B0E0-778A-4EC2-9A52-125B35A2DD7C}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 EndGlobal

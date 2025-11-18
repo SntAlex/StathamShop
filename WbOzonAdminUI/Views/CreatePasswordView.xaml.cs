@@ -1,7 +1,8 @@
 ﻿using System.Windows;
 using System.Windows.Controls;
+using InnerData;
+using InnerData.Entity;
 using Microsoft.EntityFrameworkCore;
-using WbOzonAdminUI.Entity;
 using WbOzonAdminUI.Helpers;
 
 namespace WbOzonAdminUI.Views;

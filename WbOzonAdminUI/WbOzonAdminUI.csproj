@@ -26,6 +26,7 @@
     </ItemGroup>
 
     <ItemGroup>
+      <ProjectReference Include="..\InnerData\InnerData.csproj" />
       <ProjectReference Include="..\MarketplaceData\MarketplaceData.csproj" />
     </ItemGroup>
 

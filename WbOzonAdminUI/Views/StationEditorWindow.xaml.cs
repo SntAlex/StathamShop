@@ -1,5 +1,5 @@
 ﻿using System.Windows;
-using WbOzonAdminUI.Entity;
+using InnerData.Entity;
 
 namespace WbOzonAdminUI.Views;
 

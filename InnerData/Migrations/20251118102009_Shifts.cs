@@ -1,11 +1,12 @@
-﻿using Microsoft.EntityFrameworkCore.Migrations;
+﻿using System;
+using Microsoft.EntityFrameworkCore.Migrations;
 
 #nullable disable
 
-namespace WbOzonAdminUI.Migrations
+namespace InnerData.Migrations
 {
     /// <inheritdoc />
-    public partial class InitialCreate : Migration
+    public partial class Shifts : Migration
     {
         /// <inheritdoc />
         protected override void Up(MigrationBuilder migrationBuilder)
@@ -41,6 +42,20 @@ namespace WbOzonAdminUI.Migrations
                 });
 
             migrationBuilder.CreateTable(
+                name: "Shifts",
+                columns: table => new
+                {
+                    Id = table.Column<int>(type: "INTEGER", nullable: false)
+                        .Annotation("Sqlite:Autoincrement", true),
+                    StartTime = table.Column<DateTime>(type: "TEXT", nullable: false),
+                    EndTime = table.Column<DateTime>(type: "TEXT", nullable: true)
+                },
+                constraints: table =>
+                {
+                    table.PrimaryKey("PK_Shifts", x => x.Id);
+                });
+
+            migrationBuilder.CreateTable(
                 name: "Stations",
                 columns: table => new
                 {
@@ -53,6 +68,26 @@ namespace WbOzonAdminUI.Migrations
                 constraints: table =>
                 {
                     table.PrimaryKey("PK_Stations", x => x.Id);
+                });
+
+            migrationBuilder.CreateTable(
+                name: "MachineStationMappings",
+                columns: table => new
+                {
+                    Id = table.Column<int>(type: "INTEGER", nullable: false)
+                        .Annotation("Sqlite:Autoincrement", true),
+                    MacAddress = table.Column<string>(type: "TEXT", maxLength: 50, nullable: false),
+                    StationId = table.Column<int>(type: "INTEGER", nullable: false)
+                },
+                constraints: table =>
+                {
+                    table.PrimaryKey("PK_MachineStationMappings", x => x.Id);
+                    table.ForeignKey(
+                        name: "FK_MachineStationMappings_Stations_StationId",
+                        column: x => x.StationId,
+                        principalTable: "Stations",
+                        principalColumn: "Id",
+                        onDelete: ReferentialAction.Cascade);
                 });
 
             migrationBuilder.CreateTable(
@@ -85,6 +120,12 @@ namespace WbOzonAdminUI.Migrations
                 values: new object[] { 1, null, null, null, null });
 
             migrationBuilder.CreateIndex(
+                name: "IX_MachineStationMappings_StationId",
+                table: "MachineStationMappings",
+                column: "StationId",
+                unique: true);
+
+            migrationBuilder.CreateIndex(
                 name: "IX_StationCategories_CategoryId",
                 table: "StationCategories",
                 column: "CategoryId");
@@ -95,6 +136,12 @@ namespace WbOzonAdminUI.Migrations
         {
             migrationBuilder.DropTable(
                 name: "AppConfigs");
+
+            migrationBuilder.DropTable(
+                name: "MachineStationMappings");
+
+            migrationBuilder.DropTable(
+                name: "Shifts");
 
             migrationBuilder.DropTable(
                 name: "StationCategories");
