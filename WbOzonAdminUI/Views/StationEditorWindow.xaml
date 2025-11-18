@@ -1,0 +1,47 @@
+﻿<Window x:Class="WbOzonAdminUI.Views.StationEditorWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:local="clr-namespace:WbOzonAdminUI.Views"
+        mc:Ignorable="d"
+        Title="Редактирование станции" Height="450" Width="500" WindowStartupLocation="CenterOwner">
+    <Grid Margin="10">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <StackPanel>
+            <TextBlock Text="Name" />
+            <TextBox x:Name="NameBox" />
+            <StackPanel Orientation="Horizontal" Margin="0,8,0,0">
+                <CheckBox x:Name="OzonCheck" Content="Ozon" Margin="0,0,10,0"/>
+                <CheckBox x:Name="WbCheck" Content="Wildberries"/>
+            </StackPanel>
+        </StackPanel>
+
+        <GroupBox Header="Прикреплённые категории" Grid.Row="1" Margin="0,8,0,0">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="*"/>
+                </Grid.ColumnDefinitions>
+
+                <ListBox x:Name="AvailableCats" Grid.Column="0" DisplayMemberPath="Name" />
+                <StackPanel Grid.Column="1" VerticalAlignment="Center">
+                    <Button Content="→" Width="50" Click="Attach_Click" />
+                    <Button Content="←" Width="50" Margin="0,5,0,0" Click="Detach_Click" />
+                </StackPanel>
+                <ListBox x:Name="AttachedCats" Grid.Column="2" DisplayMemberPath="Name" />
+            </Grid>
+        </GroupBox>
+
+        <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Grid.Row="2" Margin="0,8,0,0">
+            <Button Width="80" Content="OK" Click="Ok_Click" />
+            <Button Width="80" Content="Отмена" Click="Cancel_Click" Margin="5,0,0,0"/>
+        </StackPanel>
+    </Grid>
+</Window>

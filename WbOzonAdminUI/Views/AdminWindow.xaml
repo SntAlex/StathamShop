@@ -1,0 +1,60 @@
+﻿<Window x:Class="WbOzonAdminUI.Views.AdminWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:local="clr-namespace:WbOzonAdminUI.Views"
+        mc:Ignorable="d"
+        Title="Панель администратора" Height="600" Width="900">
+    <Grid Margin="10">
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="2*" />
+            <ColumnDefinition Width="3*" />
+        </Grid.ColumnDefinitions>
+
+        <!-- Left: Tokens + password change -->
+        <StackPanel Grid.Column="0" Margin="0,0,10,0">
+            <TextBlock Text="Токены" FontWeight="Bold" />
+            <StackPanel Orientation="Horizontal" Margin="0,5">
+                <TextBox x:Name="WbTokenBox" Width="300" />
+                <Button Content="Проверить WB" Margin="5,0" Click="CheckWb_Click" />
+            </StackPanel>
+            <StackPanel Orientation="Horizontal" Margin="0,5">
+                <TextBox x:Name="OzonTokenBox" Width="300" />
+                <Button Content="Проверить Ozon" Margin="5,0" Click="CheckOzon_Click" />
+            </StackPanel>
+            <Button Width="150" Content="Изменить токены" Margin="0,10" Click="SaveTokens_Click" />
+
+            <Separator Margin="0,20"/>
+
+            <TextBlock Text="Сменить пароль администратора" FontWeight="Bold" />
+            <PasswordBox x:Name="NewPwdBox" Width="250" Margin="0,5"/>
+            <PasswordBox x:Name="NewPwdConfirmBox" Width="250" Margin="0,5"/>
+            <Button Width="150" Content="Изменить пароль" Click="ChangePassword_Click" />
+        </StackPanel>
+
+        <!-- Right: Categories and Stations -->
+        <StackPanel Grid.Column="1">
+            <TextBlock Text="Категории товаров" FontWeight="Bold" />
+            <StackPanel Orientation="Horizontal" Margin="0,5">
+                <Button Content="Добавить" Click="AddCategory_Click" />
+                <Button Content="Редактировать" Click="EditCategory_Click" Margin="5,0" />
+                <Button Content="Удалить" Click="DeleteCategory_Click" Margin="5,0" />
+            </StackPanel>
+            <ListBox x:Name="CategoriesList" DisplayMemberPath="Name" Height="150" />
+
+            <Separator Margin="0,10"/>
+
+            <TextBlock Text="Станции" FontWeight="Bold" />
+            <StackPanel Orientation="Horizontal" Margin="0,5">
+                <Button Content="Добавить" Click="AddStation_Click" />
+                <Button Content="Редактировать" Click="EditStation_Click" Margin="5,0" />
+                <Button Content="Удалить" Click="DeleteStation_Click" Margin="5,0" />
+            </StackPanel>
+            <ListBox x:Name="StationsList" DisplayMemberPath="Name" Height="200" />
+
+            <Separator Margin="0,10"/>
+            <Button Width="150" Content="Сохранить изменения" Click="SaveAll_Click" HorizontalAlignment="Left" />
+        </StackPanel>
+    </Grid>
+</Window>
