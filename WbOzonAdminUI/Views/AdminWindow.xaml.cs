@@ -1,4 +1,5 @@
 ﻿using System.Windows;
+using MarketplaceData;
 using Microsoft.EntityFrameworkCore;
 using WbOzonAdminUI.Entity;
 using WbOzonAdminUI.Helpers;
@@ -41,16 +42,22 @@ public partial class AdminWindow : Window
             StationsList.ItemsSource = _stations;
         }
 
-        private void CheckWb_Click(object sender, RoutedEventArgs e)
+        private async void CheckWb_Click(object sender, RoutedEventArgs e)
         {
-            // PLACEHOLDER: тут вы добавите свою логику проверки токена Wildberries
-            MessageBox.Show("Запустить логику проверки Wildberries — сюда.");
+            var wildberriesRepository = new WildberriesRepository();
+            var token = WbTokenBox.Text;
+            var isValid = await wildberriesRepository.IsTokenValid(token);
+     
+            MessageBox.Show(isValid ? "Токен Wildberries действителен." : "Токен Wildberries недействителен.");
         }
 
-        private void CheckOzon_Click(object sender, RoutedEventArgs e)
+        private async void CheckOzon_Click(object sender, RoutedEventArgs e)
         {
-            // PLACEHOLDER: тут вы добавите свою логику проверки токена Ozon
-            MessageBox.Show("Запустить логику проверки Ozon — сюда.");
+            var ozonRepository = new OzonRepository();
+            var token = OzonTokenBox.Text;
+            var isValid = await ozonRepository.IsTokenValid(token);
+            
+            MessageBox.Show(isValid ? "Токен Ozon действителен." : "Токен Ozon недействителен.");
         }
 
         private void SaveTokens_Click(object sender, RoutedEventArgs e)

@@ -5,7 +5,7 @@
         xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
         xmlns:local="clr-namespace:WbOzonAdminUI.Views"
         mc:Ignorable="d"
-        Title="Панель администратора" Height="600" Width="900">
+        Title="Панель администратора" Height="600" Width="1100">
     <Grid Margin="10">
         <Grid.ColumnDefinitions>
             <ColumnDefinition Width="2*" />
@@ -28,7 +28,9 @@
             <Separator Margin="0,20"/>
 
             <TextBlock Text="Сменить пароль администратора" FontWeight="Bold" />
+            <TextBlock Text="Пароль" TextAlignment="Center" />
             <PasswordBox x:Name="NewPwdBox" Width="250" Margin="0,5"/>
+            <TextBlock Text="Повторить пароль" TextAlignment="Center" />
             <PasswordBox x:Name="NewPwdConfirmBox" Width="250" Margin="0,5"/>
             <Button Width="150" Content="Изменить пароль" Click="ChangePassword_Click" />
         </StackPanel>

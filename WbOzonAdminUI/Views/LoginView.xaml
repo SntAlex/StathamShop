@@ -8,6 +8,7 @@
     <Grid Margin="10">
         <StackPanel>
             <TextBlock Text="Введите пароль администратора" FontWeight="Bold" Margin="0,0,0,10"/>
+            <TextBlock Text="Пароль" TextAlignment="Center" />
             <PasswordBox x:Name="PwdBox" Width="250" Margin="0,0,0,10" />
             <Button Width="120" Content="Войти" Click="Login_Click" />
         </StackPanel>
