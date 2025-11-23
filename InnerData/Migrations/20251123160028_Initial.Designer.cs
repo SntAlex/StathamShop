@@ -11,8 +11,8 @@ using Microsoft.EntityFrameworkCore.Storage.ValueConversion;
 namespace InnerData.Migrations
 {
     [DbContext(typeof(AdminDbContext))]
-    [Migration("20251118102009_Shifts")]
-    partial class Shifts
+    [Migration("20251123160028_Initial")]
+    partial class Initial
     {
         /// <inheritdoc />
         protected override void BuildTargetModel(ModelBuilder modelBuilder)
@@ -97,6 +97,10 @@ namespace InnerData.Migrations
                         .HasColumnType("INTEGER");
 
                     b.Property<DateTime?>("EndTime")
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("Name")
+                        .IsRequired()
                         .HasColumnType("TEXT");
 
                     b.Property<DateTime>("StartTime")
