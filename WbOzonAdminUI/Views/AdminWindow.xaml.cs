@@ -419,4 +419,14 @@ public partial class AdminWindow : Window
             LoadFromDb();
             RefreshLists();
         }
+
+        private void MakeSupply_Click(object sender, RoutedEventArgs e)
+        {
+            throw new NotImplementedException();
+        }
+
+        private void ApplyMinMetric_Click(object sender, RoutedEventArgs e)
+        {
+            throw new NotImplementedException();
+        }
 }

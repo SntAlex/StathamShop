@@ -3,7 +3,6 @@
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
-        xmlns:local="clr-namespace:WbOzonAdminUI.Views"
         mc:Ignorable="d"
         Title="Панель администратора" Height="600" Width="1100">
     <Grid Margin="10">
@@ -41,6 +40,14 @@
     <Button Width="150" Content="Изменить пароль" Click="ChangePassword_Click" />
 
     <Separator Margin="0,25"/>
+    
+    <TextBlock Text="Минимальный общий вес для сборки" FontWeight="Bold" />
+    <StackPanel Orientation="Vertical" Margin="0,5">
+        <TextBox x:Name="MinMetricToCreateSupply" Text="1" TextAlignment="Center" Width="300" />
+        <Button Content="Изменить" Width="300" Click="ApplyMinMetric_Click" />
+    </StackPanel>
+    
+    <Separator Margin="0,25"/>
 
     <!-- EXCEL EXPORT SECTION -->
     <TextBlock Text="Экспорт смен в Excel" FontWeight="Bold" />
@@ -65,11 +72,13 @@
             Content="Сформировать Excel по сменам"
             Click="GenerateExcelShifts_Click"
             Margin="0,5" />
-
+    
 </StackPanel>
         
         <!-- Right: Categories and Stations -->
         <StackPanel Grid.Column="1">
+            <Button Width="150" Content="Собрать поставки" Click="MakeSupply_Click" HorizontalAlignment="Right"/>
+            
             <TextBlock Text="Категории товаров" FontWeight="Bold" />
             <StackPanel Orientation="Horizontal" Margin="0,5">
                 <Button Content="Добавить" Click="AddCategory_Click" />
@@ -89,7 +98,8 @@
             <ListBox x:Name="StationsList" DisplayMemberPath="Name" Height="200" />
 
             <Separator Margin="0,10"/>
-            <Button Width="150" Content="Сохранить изменения" Click="SaveAll_Click" HorizontalAlignment="Left" />
+            <Button Width="150" Content="Сохранить изменения" Click="SaveAll_Click"/>
+            
         </StackPanel>
     </Grid>
 </Window>

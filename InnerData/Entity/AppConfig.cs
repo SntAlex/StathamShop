@@ -14,4 +14,6 @@ public class AppConfig
     // Tokens
     public string? WildberriesToken { get; set; }
     public string? OzonToken { get; set; }
+
+    public int MinMetricSupplies { get; set; } = 1;
 }

@@ -13,6 +13,8 @@ public class AdminDbContext(DbContextOptions<AdminDbContext> options) : DbContex
     public DbSet<StationCategory> StationCategories { get; set; } = null!;
     public DbSet<Shift> Shifts { get; set; } = null!;
     public DbSet<MachineStationMapping> MachineStationMappings { get; set; } = null!;
+    public DbSet<SupplyWb> Supplies { get; set; } = null!;
+    public DbSet<OrderWb> Orders { get; set; } = null!;
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
@@ -51,5 +53,9 @@ public class AdminDbContext(DbContextOptions<AdminDbContext> options) : DbContex
         modelBuilder.Entity<MachineStationMapping>()
             .Property(x => x.MacAddress)
             .HasMaxLength(50);
+
+        modelBuilder.Entity<SupplyWb>()
+            .HasMany(x => x.Orders)
+            .WithMany(x => x.Supplies);
     }
 }
